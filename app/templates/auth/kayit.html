@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_formlar.html" import alan, secenekler %}
+{% block baslik %}Kayıt · KampüsEmanet{% endblock %}
+{% block icerik %}
+<div class="row justify-content-center">
+  <div class="col-sm-10 col-md-7 col-lg-5">
+    <h1 class="h3 mb-4">Kayıt ol</h1>
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      {{ alan(form.ad, autocomplete="name") }}
+      {{ alan(form.eposta, type="email", autocomplete="email") }}
+      {{ alan(form.parola, autocomplete="new-password", yardim="En az 8 karakter.") }}
+      {{ alan(form.parola_tekrar, autocomplete="new-password") }}
+      {{ secenekler(form.rol) }}
+      <div id="davetKoduAlani">
+        {{ alan(form.davet_kodu, autocomplete="off",
+                yardim="Görevli hesabı yalnızca görevlilere verilen davet koduyla açılır.") }}
+      </div>
+      {{ form.gonder(class="btn btn-primary w-100") }}
+    </form>
+    <p class="mt-3 small">Zaten hesabın var mı? <a href="{{ url_for('auth.giris') }}">Giriş yap</a></p>
+  </div>
+</div>
+{% endblock %}
+{% block scriptler %}
+<script src="{{ url_for('static', filename='kayit.js') }}"></script>
+{% endblock %}
