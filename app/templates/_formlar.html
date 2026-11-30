@@ -1,0 +1,30 @@
+{#
+  Ortak form makroları. Kullanım:
+    {% from "_formlar.html" import alan %}
+    {{ alan(form.eposta, type="email", autocomplete="email") }}
+#}
+{% macro alan(field, yardim=None) %}
+  <div class="mb-3">
+    {{ field.label(class="form-label") }}
+    {{ field(class="form-control" ~ (" is-invalid" if field.errors else ""), **kwargs) }}
+    {% if yardim %}<div class="form-text">{{ yardim }}</div>{% endif %}
+    {% for hata in field.errors %}
+      <div class="invalid-feedback">{{ hata }}</div>
+    {% endfor %}
+  </div>
+{% endmacro %}
+
+{% macro secenekler(field) %}
+  <fieldset class="mb-3">
+    <legend class="form-label fs-6">{{ field.label.text }}</legend>
+    {% for secenek in field %}
+      <div class="form-check form-check-inline">
+        {{ secenek(class="form-check-input") }}
+        {{ secenek.label(class="form-check-label") }}
+      </div>
+    {% endfor %}
+    {% for hata in field.errors %}
+      <div class="text-danger small">{{ hata }}</div>
+    {% endfor %}
+  </fieldset>
+{% endmacro %}

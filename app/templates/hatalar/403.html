@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block baslik %}Yetkiniz yok · KampüsEmanet{% endblock %}
+{% block icerik %}
+<h1 class="h3">Bu sayfaya erişim yetkiniz yok</h1>
+<p class="text-body-secondary">Bu işlem başka bir role ait.</p>
+<a class="btn btn-outline-secondary" href="{{ url_for('main.index') }}">Ana sayfaya dön</a>
+{% endblock %}

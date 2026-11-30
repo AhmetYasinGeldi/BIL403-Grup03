@@ -7,3 +7,12 @@ Bu projedeki önemli değişiklikler bu dosyada tutulur.
 ### Eklendi
 - Proje iskeleti: Flask uygulaması, ortam değişkenleriyle ayarlar, pytest ve flake8 kurulumu
 - Gereksinim ve plan belgesi (docs/BIL403_Grup03_Gereksinim_Plan.pdf), kullanım durumu diyagramı
+- Veritabanı modelleri: Kullanici, Esya, Talep, Teslim; kategori ve durum sabitleri
+- H1: rol seçerek kayıt olma, giriş ve çıkış; görevli kaydı için davet kodu
+- Rol yetkisi için `rol_gerekli` dekoratörü ve bütün görevli uçlarını tarayan 403 testi
+- Güvenlik: parola özeti (hash), CSRF koruması (Flask-WTF), oturum süresi, açık yönlendirme önlemi
+- Ortak sayfa şablonu (Bootstrap 5) ve form makroları
+
+### Değişti
+- Uygulama, `.env.example` içindeki örnek SECRET_KEY ya da davet koduyla başlamaz
+- Hata ayıklayıcı yalnızca `FLASK_DEBUG=1` iken açılır

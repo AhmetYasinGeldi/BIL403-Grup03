@@ -17,9 +17,16 @@ class Config:
     )
     RETENTION_DAYS = int(os.environ.get("RETENTION_DAYS", "365"))
 
+    # Oturum çerezi JavaScript'ten okunamaz ve başka sitelerden gelen
+    # isteklerle gönderilmez.
+    SESSION_COOKIE_HTTPONLY = True
+    SESSION_COOKIE_SAMESITE = "Lax"
+
 
 class TestConfig(Config):
     TESTING = True
+    # Testlerde formlar CSRF belirteci olmadan gönderilebilsin.
+    WTF_CSRF_ENABLED = False
     SECRET_KEY = "test-secret-key"
     STAFF_INVITE_CODE = "test-invite-code"
     SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"

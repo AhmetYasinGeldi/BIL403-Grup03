@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block icerik %}
+<div class="row justify-content-center">
+  <div class="col-lg-8 py-md-4">
+    <h1 class="h2 mb-3">Kampüste bulunan eşyalar tek yerde</h1>
+    <p class="lead">
+      Kaybettiğin eşyayı kategori, yer ve tarihe göre ara; senin olduğunu gösteren bir
+      ayrıntı yazarak sahiplenme talebi gönder. Görevli talebi inceler, eşyayı sana teslim eder.
+    </p>
+    <div class="d-flex gap-2 mt-4">
+      <a class="btn btn-primary" href="{{ url_for('auth.kayit') }}">Kayıt ol</a>
+      <a class="btn btn-outline-secondary" href="{{ url_for('auth.giris') }}">Giriş yap</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

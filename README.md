@@ -24,7 +24,9 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-`.env.example` dosyasını `.env` adıyla kopyalayın ve değerleri doldurun:
+`.env.example` dosyasını `.env` adıyla kopyalayın ve değerleri doldurun. Örnek değerler
+değiştirilmezse uygulama başlamaz. `SECRET_KEY` için şu komutla bir değer üretebilirsiniz:
+`python -c "import secrets; print(secrets.token_hex(32))"`
 
 ```bash
 # Windows
@@ -47,6 +49,30 @@ Uygulama http://127.0.0.1:5000 adresinde açılır.
 pytest
 flake8 app tests
 ```
+
+## Geliştirici notları
+
+- **Modeller** `app/models.py` içinde: `Kullanici`, `Esya`, `Talep`, `Teslim`. Durumlar için
+  `EsyaDurumu`, `TalepDurumu` ve `Rol` sabitlerini kullanın, metni elle yazmayın.
+- **Rol yetkisi:** görevliye ya da öğrenciye özel her uç `app/yetki.py` içindeki dekoratörle
+  korunur. `tests/test_yetki.py` bu dekoratörü taşıyan bütün görevli uçlarını bulup öğrenci
+  oturumuyla 403 döndüğünü kendiliğinden denetler.
+
+  ```python
+  from app.models import Rol
+  from app.yetki import rol_gerekli
+
+  @bp.route("/gorevli/esya/yeni", methods=["GET", "POST"])
+  @rol_gerekli(Rol.GOREVLI)
+  def esya_kaydet():
+      ...
+  ```
+- **Formlar** Flask-WTF ile yazılır (`app/formlar.py`); CSRF koruması her POST isteğinde açıktır.
+  Şablonda `{{ form.hidden_tag() }}` unutulmamalı. Testlerde CSRF kapalıdır (`TestConfig`).
+- **Şablonlar** `base.html`'i genişletir; içerik `{% block icerik %}` bloğuna yazılır. Form
+  alanları için `_formlar.html` içindeki `alan` makrosu kullanılabilir.
+- Testlerde hazır `ogrenci_istemci` ve `gorevli_istemci` fikstürleri oturum açmış
+  istemci verir (`tests/conftest.py`).
 
 ## Klasör yapısı
 

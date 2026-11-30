@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block baslik %}Sayfa bulunamadı · KampüsEmanet{% endblock %}
+{% block icerik %}
+<h1 class="h3">Sayfa bulunamadı</h1>
+<p class="text-body-secondary">Aradığınız sayfa yok ya da taşınmış.</p>
+<a class="btn btn-outline-secondary" href="{{ url_for('main.index') }}">Ana sayfaya dön</a>
+{% endblock %}
