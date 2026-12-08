@@ -1,8 +1,13 @@
 {% extends "base.html" %}
 {% block baslik %}Görevli · KampüsEmanet{% endblock %}
+{% block menu %}{% include "gorevli/_menu.html" %}{% endblock %}
 {% block icerik %}
 <h1 class="h3 mb-3">Görevli paneli</h1>
 <p class="text-body-secondary">
   Bulunan eşyaları kaydedebilir, gelen talepleri inceleyip teslimi kaydedebilirsin.
 </p>
+<div class="d-flex gap-2">
+  <a class="btn btn-primary" href="{{ url_for('esya.esya_kaydet') }}">Eşya kaydet</a>
+  <a class="btn btn-outline-secondary" href="{{ url_for('esya.esya_listesi') }}">Eşya listesi</a>
+</div>
 {% endblock %}

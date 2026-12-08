@@ -12,6 +12,7 @@ Bu projedeki önemli değişiklikler bu dosyada tutulur.
 - Rol yetkisi için `rol_gerekli` dekoratörü ve bütün görevli uçlarını tarayan 403 testi
 - Güvenlik: parola özeti (hash), CSRF koruması (Flask-WTF), oturum süresi, açık yönlendirme önlemi
 - Ortak sayfa şablonu (Bootstrap 5) ve form makroları
+- H2: görevlinin bulunan eşyayı kaydetmesi (gelecek tarih reddedilir) ve durum filtreli eşya listesi; gizli detay yalnızca görevli ekranlarında
 
 ### Değişti
 - Uygulama, `.env.example` içindeki örnek SECRET_KEY ya da davet koduyla başlamaz

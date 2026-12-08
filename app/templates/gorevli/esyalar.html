@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block baslik %}Eşyalar · KampüsEmanet{% endblock %}
+{% block menu %}{% include "gorevli/_menu.html" %}{% endblock %}
+{% block icerik %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0">Kaydedilen eşyalar</h1>
+  <a class="btn btn-primary" href="{{ url_for('esya.esya_kaydet') }}">Eşya kaydet</a>
+</div>
+
+<ul class="nav nav-pills mb-3">
+  <li class="nav-item">
+    <a class="nav-link{% if not secili_durum %} active{% endif %}"
+       href="{{ url_for('esya.esya_listesi') }}">Tümü</a>
+  </li>
+  {% for kod, etiket in durumlar.items() %}
+    <li class="nav-item">
+      <a class="nav-link{% if secili_durum == kod %} active{% endif %}"
+         href="{{ url_for('esya.esya_listesi', durum=kod) }}">{{ etiket }}</a>
+    </li>
+  {% endfor %}
+</ul>
+
+{% if esyalar %}
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead>
+        <tr>
+          <th scope="col">No</th>
+          <th scope="col">Kategori</th>
+          <th scope="col">Bulunduğu yer</th>
+          <th scope="col">Bulunma tarihi</th>
+          <th scope="col">Açıklama</th>
+          <th scope="col">Gizli detay</th>
+          <th scope="col">Durum</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for esya in esyalar %}
+          <tr>
+            <td>{{ esya.id }}</td>
+            <td>{{ esya.kategori_etiketi }}</td>
+            <td>{{ esya.bulundugu_yer }}</td>
+            <td>{{ esya.bulunma_tarihi.strftime("%d.%m.%Y") }}</td>
+            <td>{{ esya.aciklama }}</td>
+            <td>{{ esya.gizli_detay or "–" }}</td>
+            <td><span class="badge text-bg-secondary">{{ esya.durum_etiketi }}</span></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <p class="text-body-secondary">Bu listede henüz eşya yok.</p>
+{% endif %}
+{% endblock %}

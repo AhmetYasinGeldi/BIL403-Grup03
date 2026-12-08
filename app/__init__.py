@@ -42,10 +42,12 @@ def create_app(config_class=Config):
 
     from app import models  # noqa: F401  (tabloların create_all'dan önce tanınması için)
     from app.auth import bp as auth_bp
+    from app.esya import bp as esya_bp
     from app.routes import bp as main_bp
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(main_bp)
+    app.register_blueprint(esya_bp)
 
     _hata_sayfalarini_kaydet(app)
 
