@@ -1,0 +1,58 @@
+@startuml siralama_talep_teslim
+' KampüsEmanet – Talep gönderme → onay → teslim sıralama diyagramı (H4, H5, H9, H6)
+skinparam shadowing false
+autonumber
+
+actor "Öğrenci" as Ogrenci
+actor "Görevli" as Gorevli
+participant "Flask uçları\n(Blueprint)" as Uc
+participant "rol_gerekli\n(yetki.py)" as Yetki
+database "SQLite\n(SQLAlchemy)" as DB
+
+== Talep gönderme (H4) ==
+Ogrenci -> Uc : POST talep (esya_id, ayırt edici özellik)
+Uc -> Yetki : rol = öğrenci mi?
+Yetki --> Uc : evet
+Uc -> DB : Esya durumu "bekliyor" mu?
+alt eşya teslim edildi ya da süresi doldu
+  Uc --> Ogrenci : talep reddedilir (uyarı)
+else özellik 10 karakterden kısa
+  Uc --> Ogrenci : form hatası
+else geçerli
+  Uc -> DB : INSERT Talep(durum = beklemede)
+  Uc --> Ogrenci : "Talebiniz alındı"
+end
+
+== İnceleme ve karar (H5, H9) ==
+Gorevli -> Uc : GET talep ayrıntısı
+Uc -> Yetki : rol = görevli mi?
+Yetki --> Uc : evet
+Uc -> DB : Talep + Esya.gizli_detay
+Uc --> Gorevli : ayırt edici özellik ile gizli detay yan yana
+alt onay
+  Gorevli -> Uc : POST onayla
+  Uc -> DB : Talep.durum = onaylandı, karar_zamani, karar_veren
+  Uc -> DB : aynı eşyanın diğer bekleyen talepleri = reddedildi (H9)
+else ret
+  Gorevli -> Uc : POST reddet (gerekçe)
+  Uc -> DB : Talep.durum = reddedildi, ret_gerekcesi
+end
+Uc --> Gorevli : talep listesi
+
+== Teslim (H6) ==
+Ogrenci -> Gorevli : danışmaya gelir
+Gorevli -> Uc : POST teslim et
+Uc -> DB : eşyanın onaylanmış talebi var mı?
+alt yok
+  Uc --> Gorevli : teslim yapılamaz
+else var
+  Uc -> DB : INSERT Teslim(teslim alan, teslim eden, zaman)
+  Uc -> DB : Esya.durum = teslim_edildi
+  Uc --> Gorevli : teslim kaydedildi
+end
+
+== Durum izleme (H7) ==
+Ogrenci -> Uc : GET taleplerim
+Uc -> DB : yalnızca bu öğrencinin talepleri
+Uc --> Ogrenci : eşya, tarih, durum (+ ret gerekçesi)
+@enduml

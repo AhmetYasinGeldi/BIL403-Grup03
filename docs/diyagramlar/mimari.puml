@@ -1,0 +1,59 @@
+@startuml mimari
+' KampüsEmanet – Mimari diyagram · BIL403 Grup 03
+skinparam shadowing false
+skinparam componentStyle rectangle
+
+actor "Öğrenci" as Ogrenci
+actor "Görevli" as Gorevli
+
+node "Tarayıcı" {
+  [HTML sayfaları\n(Jinja2 + Bootstrap 5)] as Sayfa
+}
+
+node "Yerel bilgisayar · Python 3.11+" {
+  package "Flask uygulaması (app/)" {
+    [create_app()\n__init__.py] as Fabrika
+    [auth Blueprint\nkayıt · giriş · çıkış] as Auth
+    [main Blueprint\nrol ana sayfaları] as Main
+    [esya Blueprint\neşya kaydı · liste] as EsyaBp
+    [arama / talep / onay / teslim\nuçları (H3–H9)] as Diger
+    [rol_gerekli\nyetki.py] as Yetki
+    [Flask-WTF formları\nCSRF] as Form
+    [Flask-Login\noturum] as Login
+    [Modeller\nmodels.py] as Model
+    [Ayarlar\nconfig.py] as Ayar
+  }
+  database "SQLite\ninstance/kampusemanet.db" as DB
+  file ".env\nSECRET_KEY · STAFF_INVITE_CODE" as Env
+}
+
+Ogrenci --> Sayfa
+Gorevli --> Sayfa
+Sayfa --> Fabrika : HTTP (GET/POST)
+
+Fabrika --> Auth
+Fabrika --> Main
+Fabrika --> EsyaBp
+Fabrika --> Diger
+
+Main ..> Yetki
+EsyaBp ..> Yetki
+Diger ..> Yetki
+Yetki ..> Login
+Auth ..> Login
+Auth ..> Form
+EsyaBp ..> Form
+Diger ..> Form
+
+Auth --> Model
+EsyaBp --> Model
+Diger --> Model
+Model --> DB : Flask-SQLAlchemy
+Ayar ..> Env : python-dotenv
+
+note bottom of Yetki
+  Bütün rol denetimi tek dekoratörde (N2, R6).
+  tests/test_yetki.py görevli uçlarını
+  kendiliğinden bulup 403 dener.
+end note
+@enduml
