@@ -1,0 +1,9 @@
+{# Görevli sayfalarının üst menü bağlantıları. #}
+<li class="nav-item">
+  <a class="nav-link{% if request.endpoint == 'esya.esya_listesi' %} active{% endif %}"
+     href="{{ url_for('esya.esya_listesi') }}">Eşyalar</a>
+</li>
+<li class="nav-item">
+  <a class="nav-link{% if request.endpoint == 'esya.esya_kaydet' %} active{% endif %}"
+     href="{{ url_for('esya.esya_kaydet') }}">Eşya kaydet</a>
+</li>

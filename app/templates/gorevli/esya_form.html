@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "_formlar.html" import alan %}
+{% block baslik %}{{ baslik }} · KampüsEmanet{% endblock %}
+{% block menu %}{% include "gorevli/_menu.html" %}{% endblock %}
+{% block icerik %}
+<div class="row justify-content-center">
+  <div class="col-md-9 col-lg-7">
+    <h1 class="h3 mb-4">{{ baslik }}</h1>
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="mb-3">
+        {{ form.kategori.label(class="form-label") }}
+        {{ form.kategori(class="form-select" ~ (" is-invalid" if form.kategori.errors else "")) }}
+        {% for hata in form.kategori.errors %}
+          <div class="invalid-feedback">{{ hata }}</div>
+        {% endfor %}
+      </div>
+      {{ alan(form.bulundugu_yer, placeholder="Örn. Merkez kütüphane 2. kat",
+              autocomplete="off") }}
+      {{ alan(form.bulunma_tarihi, type="date", max=today.isoformat()) }}
+      {{ alan(form.aciklama, rows=3,
+              placeholder="Örn. Lacivert fermuarlı hırka, M beden") }}
+      {{ alan(form.gizli_detay, rows=2,
+              yardim="İsteğe bağlı. Yalnızca görevliler görür; sahiplenme talebini "
+                     "doğrularken bununla karşılaştırırsınız. Örn. iç cebinde kırmızı "
+                     "bir toka var.") }}
+      <div class="d-flex gap-2">
+        {{ form.gonder(class="btn btn-primary") }}
+        <a class="btn btn-outline-secondary" href="{{ url_for('esya.esya_listesi') }}">Vazgeç</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
