@@ -32,6 +32,7 @@
           <th scope="col">Açıklama</th>
           <th scope="col">Gizli detay</th>
           <th scope="col">Durum</th>
+          <th scope="col"><span class="visually-hidden">İşlem</span></th>
         </tr>
       </thead>
       <tbody>
@@ -44,6 +45,12 @@
             <td>{{ esya.aciklama }}</td>
             <td>{{ esya.gizli_detay or "–" }}</td>
             <td><span class="badge text-bg-secondary">{{ esya.durum_etiketi }}</span></td>
+            <td class="text-end">
+              {% if esya.durum != "teslim_edildi" %}
+                <a class="btn btn-sm btn-outline-primary"
+                   href="{{ url_for('esya.esya_duzenle', esya_id=esya.id) }}">Düzenle</a>
+              {% endif %}
+            </td>
           </tr>
         {% endfor %}
       </tbody>

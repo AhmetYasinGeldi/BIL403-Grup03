@@ -13,6 +13,7 @@ Bu projedeki önemli değişiklikler bu dosyada tutulur.
 - Güvenlik: parola özeti (hash), CSRF koruması (Flask-WTF), oturum süresi, açık yönlendirme önlemi
 - Ortak sayfa şablonu (Bootstrap 5) ve form makroları
 - H2: görevlinin bulunan eşyayı kaydetmesi (gelecek tarih reddedilir) ve durum filtreli eşya listesi; gizli detay yalnızca görevli ekranlarında
+- H10: teslim edilmemiş eşyanın bilgilerini kayıttaki doğrulama kurallarıyla düzenleme
 
 ### Değişti
 - Uygulama, `.env.example` içindeki örnek SECRET_KEY ya da davet koduyla başlamaz

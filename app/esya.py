@@ -1,4 +1,4 @@
-"""Görevlinin bulunan eşyayı kaydetmesi ve eşya listesi (H2)."""
+"""Görevlinin bulunan eşyayı kaydetmesi (H2), düzenlemesi (H10) ve eşya listesi."""
 from datetime import date
 
 from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
@@ -113,4 +113,25 @@ def esya_listesi():
     return render_template(
         "gorevli/esyalar.html", esyalar=esyalar, secili_durum=durum,
         durumlar=EsyaDurumu.ETIKET,
+    )
+
+
+@bp.route("/esya/<int:esya_id>/duzenle", methods=["GET", "POST"])
+@rol_gerekli(Rol.GOREVLI)
+def esya_duzenle(esya_id):
+    """H10: teslim edilmemiş eşyanın bilgileri, kayıttaki kurallarla düzeltilir."""
+    esya = db.get_or_404(Esya, esya_id)
+    if esya.durum == EsyaDurumu.TESLIM_EDILDI:
+        flash("Teslim edilmiş eşyanın bilgileri değiştirilemez.", "warning")
+        return redirect(url_for("esya.esya_listesi"))
+
+    form = EsyaFormu(obj=esya)
+    if form.validate_on_submit():
+        form.esyaya_yaz(esya)
+        db.session.commit()
+        flash("Eşya bilgileri güncellendi.", "success")
+        return redirect(url_for("esya.esya_listesi"))
+    return render_template(
+        "gorevli/esya_form.html", form=form, baslik=f"Eşya #{esya.id} düzenle",
+        today=date.today(),
     )
