@@ -1,0 +1,88 @@
+@startuml sinif
+' KampüsEmanet – Sınıf diyagramı (app/models.py ile tutarlı) · BIL403 Grup 03
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide empty methods
+
+class Kullanici {
+  id : int
+  eposta : str {unique}
+  ad : str
+  password_hash : str
+  rol : str
+  olusturma_zamani : datetime
+  --
+  parola_ayarla(parola)
+  parola_dogru_mu(parola) : bool
+  gorevli_mi : bool
+  ogrenci_mi : bool
+}
+
+class Esya {
+  id : int
+  kategori : str
+  bulundugu_yer : str
+  bulunma_tarihi : date
+  aciklama : str
+  gizli_detay : str [0..1]
+  durum : str
+  olusturma_zamani : datetime
+  kaydeden_id : int
+  --
+  durum_etiketi : str
+  kategori_etiketi : str
+}
+
+class Talep {
+  id : int
+  esya_id : int
+  ogrenci_id : int
+  ayirt_edici_ozellik : str
+  durum : str
+  ret_gerekcesi : str [0..1]
+  olusturma_zamani : datetime
+  karar_zamani : datetime [0..1]
+  karar_veren_id : int [0..1]
+  --
+  durum_etiketi : str
+}
+
+class Teslim {
+  id : int
+  esya_id : int {unique}
+  talep_id : int {unique}
+  teslim_alan_id : int
+  teslim_eden_id : int
+  teslim_zamani : datetime
+}
+
+enum Rol {
+  OGRENCI
+  GOREVLI
+}
+
+enum EsyaDurumu {
+  BEKLIYOR
+  TESLIM_EDILDI
+  SURESI_DOLDU
+}
+
+enum TalepDurumu {
+  BEKLEMEDE
+  ONAYLANDI
+  REDDEDILDI
+  GERI_CEKILDI
+}
+
+Kullanici "1" -- "0..*" Esya : kaydeden >
+Kullanici "1" -- "0..*" Talep : gönderen öğrenci >
+Kullanici "0..1" -- "0..*" Talep : karar veren görevli >
+Esya "1" *-- "0..*" Talep : talepler >
+Esya "1" -- "0..1" Teslim : teslim >
+Talep "1" -- "0..1" Teslim : onaylanan talep >
+Kullanici "1" -- "0..*" Teslim : teslim alan / teslim eden >
+
+Kullanici ..> Rol
+Esya ..> EsyaDurumu
+Talep ..> TalepDurumu
+@enduml
